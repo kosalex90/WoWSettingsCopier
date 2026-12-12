@@ -14,8 +14,8 @@ using Microsoft.Win32;
 
 [assembly: System.Reflection.AssemblyTitle("WoW Settings Copier")]
 [assembly: System.Reflection.AssemblyProduct("WoW Settings Copier")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.1.0.0")]
 
 namespace WowSettingsCopier
 {
@@ -94,14 +94,18 @@ namespace WowSettingsCopier
             new Category { Id = "profiles", Title = "Профілі аддонів Ace3 (ElvUI, Bartender4, Details!, Plater, DBM…)",
                 Hint = "Багато аддонів зберігають, який профіль вибрано, у спільних файлах акаунта.\nЦільовому персонажу буде призначено той самий профіль, що й у джерела.\nПрацює, коли обидва персонажі на одному акаунті WoW." },
             new Category { Id = "bindings", Title = "Бінди клавіш",
-                Hint = "bindings-cache.wtf — прив'язки клавіш персонажа.",
-                MatchFile = f => f.StartsWith("bindings-cache", StringComparison.OrdinalIgnoreCase) },
+                Hint = "bindings-cache.wtf та click-bindings-cache.txt — прив'язки клавіш і клік-касти персонажа.",
+                MatchFile = f => f.StartsWith("bindings-cache", StringComparison.OrdinalIgnoreCase) ||
+                               f.StartsWith("click-bindings-cache", StringComparison.OrdinalIgnoreCase) },
             new Category { Id = "macros", Title = "Макроси персонажа",
                 Hint = "macros-cache.txt — макроси саме цього персонажа (спільні макроси акаунта і так однакові).",
                 MatchFile = f => f.StartsWith("macros-cache", StringComparison.OrdinalIgnoreCase) },
             new Category { Id = "editmode", Title = "Edit Mode (розташування інтерфейсу)",
                 Hint = "edit-mode-cache-*.txt — макети Edit Mode персонажа та який макет активний.",
                 MatchFile = f => f.StartsWith("edit-mode-cache", StringComparison.OrdinalIgnoreCase) },
+            new Category { Id = "cooldown", Title = "Cooldown Manager (менеджер відновлень)",
+                Hint = "cooldownmanager.txt — макети Cooldown Manager. Вони прив'язані до спеціалізацій, тож мають сенс між персонажами одного класу.",
+                MatchFile = f => f.StartsWith("cooldownmanager", StringComparison.OrdinalIgnoreCase) },
             new Category { Id = "config", Title = "Ігрові налаштування персонажа (CVars)",
                 Hint = "config-cache.wtf — налаштування інтерфейсу та гри, що зберігаються для персонажа.",
                 MatchFile = f => f.StartsWith("config-cache", StringComparison.OrdinalIgnoreCase) },
